@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dividi Buste Paga PDF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 650px; margin: 50px auto; padding: 20px; line-height: 1.5; color: #111; }
+    .box { border: 2px dashed #0070f3; border-radius: 10px; padding: 30px; text-align: center; background: #f8fafc; }
+    button { background: #0070f3; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; cursor: pointer; margin-top: 15px; font-weight: 500; }
+    button:disabled { background: #cbd5e1; cursor: not-allowed; }
+    #log { margin-top: 20px; font-size: 14px; background: #f1f5f9; padding: 15px; border-radius: 8px; white-space: pre-line; display: none; }
+  </style>
+</head>
+<body>
+  <h2>Divisore Cedolini PDF</h2>
+  <p>Carica il PDF unico delle buste paga. I cedolini consecutivi dello stesso dipendente vengono uniti in un unico PDF. Tutta l'elaborazione avviene sul tuo browser senza inviare dati in rete.</p>
+  
+  <div class="box">
+    <input type="file" id="pdfInput" accept="application/pdf" /><br>
+    <button id="processBtn" disabled>Dividi e Scarica ZIP</button>
+  </div>
+
+  <div id="log"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
